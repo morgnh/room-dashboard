@@ -1,0 +1,63 @@
+name: Update and publish the dashboard
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '7,37 * * * *'   # every 30 minutes, to pick up new podcast episodes
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  actions: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # GitHub's free plan only publishes websites from public projects,
+    # so this stays switched off until the project is public and the
+    # repository variable LIVE is set to true.
+    if: ${{ vars.LIVE == 'true' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check the podcast feed
+        run: node scripts/fetch-feeds.mjs
+
+      - name: Save new episodes
+        run: |
+          if ! git diff --quiet -- site/data/feeds.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add site/data/feeds.json
+            git commit -m "New podcast episode"
+            git push
+          fi
+
+      - name: Keep the 30-minute schedule switched on
+        # GitHub pauses scheduled jobs in projects with no activity for 60 days.
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/site.yml/enable" || true
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4

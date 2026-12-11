@@ -1,0 +1,10 @@
+{
+  "podcasts": [
+    {
+      "name": "Historically High",
+      "feed": "https://feeds.buzzsprout.com/1975766.rss",
+      "releaseDay": 3,
+      "note": "releaseDay: 0 = Sunday ... 3 = Wednesday ... 6 = Saturday"
+    }
+  ]
+}
