@@ -19,10 +19,6 @@ concurrency:
 
 jobs:
   publish:
-    # GitHub's free plan only publishes websites from public projects,
-    # so this stays switched off until the project is public and the
-    # repository variable LIVE is set to true.
-    if: ${{ vars.LIVE == 'true' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
