@@ -38,10 +38,40 @@ async function getText(url) {
   return res.text();
 }
 
+// Find a show's feed link through Apple Podcasts, so a host move doesn't break it.
+async function feedUrls(p) {
+  const urls = p.feed ? [p.feed] : [];
+  for (const id of [].concat(p.apple || [])) {
+    try {
+      const res = await fetch(`https://itunes.apple.com/lookup?id=${id}&entity=podcast`, { signal: AbortSignal.timeout(20000) });
+      const j = await res.json();
+      const url = j.results?.[0]?.feedUrl;
+      if (url && !urls.includes(url)) urls.push(url);
+    } catch (err) {
+      console.warn(`Apple lookup for ${id} failed: ${err.message}`);
+    }
+  }
+  return urls;
+}
+
+async function readFeed(p) {
+  let lastErr = new Error('no feed link found');
+  for (const url of await feedUrls(p)) {
+    try {
+      const xml = await getText(url);
+      console.log(`${p.name}: reading ${url}`);
+      return xml;
+    } catch (err) {
+      lastErr = new Error(`${url}: ${err.message}`);
+    }
+  }
+  throw lastErr;
+}
+
 const podcasts = [];
 for (const p of config.podcasts) {
   try {
-    const xml = await getText(p.feed);
+    const xml = await readFeed(p);
     const items = xml.match(/<item[\s>][\s\S]*?<\/item>/gi) || [];
     const episodes = items.map((it) => ({
       title: tag(it, 'title'),

@@ -2,9 +2,12 @@
   "podcasts": [
     {
       "name": "Historically High",
-      "feed": "https://feeds.buzzsprout.com/1975766.rss",
+      "apple": [
+        1620172006,
+        1755649699
+      ],
       "releaseDay": 3,
-      "note": "releaseDay: 0 = Sunday ... 3 = Wednesday ... 6 = Saturday"
+      "note": "apple: Apple Podcasts show ids, used to find the feed. feed: optional direct feed link. releaseDay: 0 = Sunday ... 3 = Wednesday ... 6 = Saturday"
     }
   ]
 }
