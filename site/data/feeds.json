@@ -5,6 +5,11 @@
       "releaseDay": 3,
       "episodes": [
         {
+          "title": "Bernie Madoff",
+          "date": "2026-12-16T08:00:00.000Z",
+          "duration": 8770
+        },
+        {
           "title": "The History of Portugal: Part 2",
           "date": "2026-12-09T08:00:00.000Z",
           "duration": 7870
@@ -23,11 +28,6 @@
           "title": "Steven Spielberg",
           "date": "2026-11-18T08:00:00.000Z",
           "duration": 8017
-        },
-        {
-          "title": "Operation Dynamo: The Dunkirk Evacuation",
-          "date": "2026-11-11T08:00:00.000Z",
-          "duration": 10066
         }
       ]
     }
