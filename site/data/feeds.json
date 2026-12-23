@@ -5,6 +5,11 @@
       "releaseDay": 3,
       "episodes": [
         {
+          "title": "Pol Pot and the Khmer Rouge",
+          "date": "2026-12-23T08:00:00.000Z",
+          "duration": 10344
+        },
+        {
           "title": "Bernie Madoff",
           "date": "2026-12-16T08:00:00.000Z",
           "duration": 8770
@@ -23,11 +28,6 @@
           "title": "The Seminole Wars",
           "date": "2026-11-25T08:00:00.000Z",
           "duration": 9114
-        },
-        {
-          "title": "Steven Spielberg",
-          "date": "2026-11-18T08:00:00.000Z",
-          "duration": 8017
         }
       ]
     }
